@@ -33,33 +33,6 @@
   /* safety net: never leave content invisible if the observer is slow or blocked */
   setTimeout(function () { targets.forEach(function (el) { el.classList.add("in"); }); }, 1200);
 
-  /* discovery set counter (three 2 ml vials) */
-  window.MN_SET = {
-    read: function () {
-      try { return JSON.parse(sessionStorage.getItem("mnSet") || "[]"); } catch (e) { return []; }
-    },
-    write: function (list) {
-      try { sessionStorage.setItem("mnSet", JSON.stringify(list)); } catch (e) {}
-      window.MN_SET.paint();
-    },
-    paint: function () {
-      var chip = $("#set-chip"), count = $("#set-count");
-      if (!chip || !count) return;
-      var n = window.MN_SET.read().length;
-      count.textContent = n + "/3";
-      chip.classList.toggle("is-live", n > 0);
-      chip.title = n ? "Discovery set: " + n + " of 3 vials chosen" : "Discovery set: three 2 ml vials, 18 €";
-    },
-    add: function (name) {
-      var list = window.MN_SET.read();
-      if (list.length >= 3) return { ok: false, reason: "full" };
-      if (list.indexOf(name) !== -1) return { ok: false, reason: "dup" };
-      list.push(name);
-      window.MN_SET.write(list);
-      return { ok: true, count: list.length };
-    }
-  };
-  window.MN_SET.paint();
 
   /* toast */
   window.MN_TOAST = function (text) {
@@ -82,12 +55,28 @@
     var sig = window.MN_DATA.filter(function (f) { return f.signature; });
     grid.innerHTML = sig.map(function (f, i) {
       return '<article class="card" style="animation-delay:' + (i * 90) + 'ms">' +
-        '<div class="card-art"><div class="veil"></div><svg class="bottle" viewBox="0 0 120 200" aria-hidden="true"><use href="#bottle"/></svg></div>' +
+        '<button class="heart" type="button" data-heart="' + f.id + '" data-name="' + f.name + '" aria-pressed="false" aria-label="Like ' + f.name + '">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.2A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.8C19 15.6 12 20 12 20Z"/></svg></button>' +
+        '<div class="card-art tilt"><div class="veil"></div><svg class="bottle" viewBox="0 0 120 200" aria-hidden="true"><use href="#bottle"/></svg>' +
+        '<span class="hint">Move the pointer</span></div>' +
         '<div class="card-body"><span class="family">' + f.family + " · " + f.year + "</span>" +
         "<h3>" + f.name + "</h3>" +
         '<p class="notes-line">' + f.top[0] + ", " + f.heart[0] + ", " + f.base[0] + "</p>" +
         '<div class="card-foot"><span class="price">' + f.price + " €</span>" +
-        '<a class="card-btn" href="collection.html#' + f.id + '">Notes</a></div></div></article>';
+        '<a class="card-btn" href="collection.html#' + f.id + '">Quick look</a></div></div></article>';
     }).join("");
+
+    grid.addEventListener("mousemove", function (e) {
+      var art = e.target.closest(".card-art");
+      if (!art) return;
+      var box = art.getBoundingClientRect();
+      var px = (e.clientX - box.left) / box.width - 0.5;
+      var py = (e.clientY - box.top) / box.height - 0.5;
+      var svg = art.querySelector(".bottle");
+      if (svg) svg.style.transform = "rotateY(" + (px * 16).toFixed(1) + "deg) rotateX(" + (-py * 12).toFixed(1) + "deg)";
+    });
+    grid.addEventListener("mouseleave", function () {
+      Array.prototype.forEach.call(grid.querySelectorAll(".bottle"), function (b) { b.style.transform = ""; });
+    });
   }
 })();

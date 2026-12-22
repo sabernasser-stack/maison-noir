@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Maison Noir — fragrance in black and silver</title>
-<meta name="description" content="Maison Noir: a perfume house site in black and silver. Nine fragrances, a note pyramid detail view and a three-vial discovery set. Self-built front-end demo by Eng Saber." />
+<title>Maison Noir — fragrance in black, gold and silver</title>
+<meta name="description" content="Maison Noir: a perfume house site in black, gold and silver with a working demo shop. Nine fragrances, a note pyramid detail view and a three-vial discovery set. Self-built front-end demo by Eng Saber." />
 <meta name="theme-color" content="#06060a" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -51,8 +51,18 @@
       <a href="collection.html">Collection</a>
       <a href="atelier.html">Atelier</a>
     </nav>
-    <span class="set-chip" id="set-chip"><span>Discovery set</span> <b id="set-count">0/3</b></span>
-    <a class="btn btn-silver nav-cta" href="collection.html">Shop the collection</a>
+    <div class="shop-tools">
+      <button class="icon-btn" type="button" data-open-cart aria-label="Open cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7Z"/><path d="M9 7V5.6a3 3 0 0 1 6 0V7"/></svg>
+        <span class="label">Cart</span> <span class="badge" data-cart-count data-empty="true">0</span>
+      </button>
+      <button class="icon-btn" type="button" id="likes-btn" aria-label="Show liked fragrances">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.2A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.8C19 15.6 12 20 12 20Z"/></svg>
+        <span class="label">Liked</span> <span class="badge" data-like-count data-empty="true">0</span>
+      </button>
+    </div>
+    
+    <a class="btn btn-gold nav-cta" href="collection.html">Shop the collection</a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="drawer" aria-label="Open menu"><span></span><span></span></button>
   </div>
   <div class="drawer" id="drawer" hidden>
@@ -128,7 +138,10 @@
           <li>Bottles refilled at the studio, at half the price of a new one</li>
         </ul>
       </div>
-      <div class="ring-art" aria-hidden="true"><svg class="bottle" viewBox="0 0 120 200"><use href="#bottle"/></svg></div>
+      <figure class="shot reveal">
+        <img src="img/atelier-table-700.webp" srcset="img/atelier-table-400.webp 400w, img/atelier-table-700.webp 700w, img/atelier-table-1400.webp 1400w" sizes="(max-width:1000px) 92vw, 44vw" alt="A perfume bottle standing on the studio bench at Maison Noir" width="1400" height="933" loading="lazy" decoding="async" />
+        <figcaption>The bench, rue de Turenne &middot; <b>photo: Edoardo Cuoghi / Unsplash</b></figcaption>
+      </figure>
     </div>
   </section>
 </main>
@@ -138,7 +151,7 @@
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="brand" href="index.html"><span class="mark">MN</span><span class="brand-text">Maison<em>Noir</em></span></a>
-        <p>A perfume house demo built in black and silver. Nine fragrances, one bench, no shop.</p>
+        <p>A perfume house demo built in black, gold and silver. Nine fragrances, one bench, no shop.</p>
       </div>
       <div class="foot-links">
         <a href="index.html">Maison</a>
@@ -155,6 +168,7 @@
 </footer>
 
 <script src="js/data.js"></script>
+<script src="js/store.js"></script>
 <script src="js/site.js"></script>
 </body>
 </html>

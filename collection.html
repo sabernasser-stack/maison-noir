@@ -51,8 +51,18 @@
       <a href="collection.html" aria-current="page">Collection</a>
       <a href="atelier.html">Atelier</a>
     </nav>
-    <span class="set-chip" id="set-chip"><span>Discovery set</span> <b id="set-count">0/3</b></span>
-    <a class="btn btn-silver nav-cta" href="#collection-grid">Browse</a>
+    <div class="shop-tools">
+      <button class="icon-btn" type="button" data-open-cart aria-label="Open cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7Z"/><path d="M9 7V5.6a3 3 0 0 1 6 0V7"/></svg>
+        <span class="label">Cart</span> <span class="badge" data-cart-count data-empty="true">0</span>
+      </button>
+      <button class="icon-btn" type="button" id="likes-btn" aria-label="Show liked fragrances">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.2A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.8C19 15.6 12 20 12 20Z"/></svg>
+        <span class="label">Liked</span> <span class="badge" data-like-count data-empty="true">0</span>
+      </button>
+    </div>
+    
+    <a class="btn btn-gold nav-cta" href="#collection-grid">Browse</a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="drawer" aria-label="Open menu"><span></span><span></span></button>
   </div>
   <div class="drawer" id="drawer" hidden>
@@ -71,6 +81,14 @@
     </div>
   </section>
 
+  <figure class="shot-band">
+    <img src="img/collection-group-1400.webp" srcset="img/collection-group-400.webp 400w, img/collection-group-700.webp 700w, img/collection-group-1400.webp 1400w" sizes="100vw" alt="A group of perfume bottles lined up on a table" width="1400" height="1051" loading="lazy" decoding="async" />
+    <div class="band-cap"><div class="container">
+      <p>Nine compositions, one bench</p>
+      <p><b>photo: Lera Ginzburg / Unsplash</b></p>
+    </div></div>
+  </figure>
+
   <section class="section" style="padding-top:0">
     <div class="container">
       <div class="tools">
@@ -80,6 +98,7 @@
           <button class="chip" data-family="Amber" aria-pressed="false">Amber</button>
           <button class="chip" data-family="Floral" aria-pressed="false">Floral</button>
           <button class="chip" data-family="Fresh" aria-pressed="false">Fresh</button>
+          <button class="chip" data-family="Liked" aria-pressed="false">Liked</button>
         </div>
         <label class="search">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
@@ -93,7 +112,7 @@
         <p style="margin:0 0 .4rem">Nothing in the collection matches that.</p>
         <p style="margin:0;font-size:.86rem">Try a note like <b>vetiver</b>, <b>iris</b>, <b>salt</b> — or clear the filter.</p>
       </div>
-      <p class="form-note" style="margin-top:1.6rem">Prices are fictional. The discovery set holds three 2 ml vials for 18 € — the only thing this demo pretends to sell.</p>
+      <p class="form-note" style="margin-top:1.6rem">Prices are fictional and the checkout is a demonstration: no payment is taken, nothing ships.</p>
     </div>
   </section>
 </main>
@@ -120,9 +139,9 @@
         <div class="sizes" id="m-sizes" role="group" aria-label="Bottle size"></div>
         <div class="sheet-buy">
           <span class="price" id="m-price">185 €</span>
-          <button class="btn btn-silver" id="m-add" type="button">Add 2 ml vial to set</button>
+          <button class="btn btn-silver" id="m-add" type="button">Add to cart</button>
         </div>
-        <p class="form-note" style="margin-top:.9rem">Demo only: no cart, no payment, nothing ships.</p>
+        <p class="form-note" style="margin-top:.9rem">Demo only: the cart and checkout are a demonstration. No payment is taken, nothing ships.</p>
       </div>
     </div>
   </div>
@@ -133,7 +152,7 @@
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="brand" href="index.html"><span class="mark">MN</span><span class="brand-text">Maison<em>Noir</em></span></a>
-        <p>A perfume house demo built in black and silver. Nine fragrances, one bench, no shop.</p>
+        <p>A perfume house demo built in black, gold and silver. Nine fragrances, one bench, no shop.</p>
       </div>
       <div class="foot-links">
         <a href="index.html">Maison</a>
@@ -150,6 +169,7 @@
 </footer>
 
 <script src="js/data.js"></script>
+<script src="js/store.js"></script>
 <script src="js/site.js"></script>
 <script src="js/collection.js"></script>
 </body>
