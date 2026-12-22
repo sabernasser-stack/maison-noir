@@ -1,17 +1,16 @@
 # Maison Noir — a perfume house, built as a front-end demo
 
-![Maison Noir — the site scrolling itself, from the hero to the footer](docs/preview.gif)
+![Maison Noir at work: the hero, a fragrance liked, the collection, and the cart drawer](docs/preview.gif)
 
+A three-page storefront for an invented extrait de parfum house, in black, gold and silver.
+
+**Live demo:** https://sabernasser-stack.github.io/maison-noir/
 
 **This is a self-built demo by Eng Saber.** Maison Noir does not exist. The nine fragrances, the
 prices, the stockists and the studio are invented. Nothing is for sale, no order can be placed and
 no money is taken anywhere on this site.
 
-Live: https://sabernasser-stack.github.io/maison-noir/
-
-## What it is
-
-A three-page storefront for an invented extrait de parfum house, in black, gold and silver.
+## The three pages
 
 - **Maison** (`index.html`) — hero, the three signature fragrances, the four families, the house.
 - **Collection** (`collection.html`) — all nine fragrances, filter by family, search by note,
