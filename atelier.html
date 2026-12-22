@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The atelier — Maison Noir</title>
+<meta name="description" content="Inside the Maison Noir atelier: one bench, one nose, six months of maceration, plus stockists and a contact form. Self-built front-end demo by Eng Saber." />
+<meta name="theme-color" content="#06060a" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/styles.css" />
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="bottle" viewBox="0 0 120 200">
+    <defs>
+      <linearGradient id="g-metal" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f7f9fd"/><stop offset=".42" stop-color="#b3b9c3"/>
+        <stop offset=".66" stop-color="#71777f"/><stop offset="1" stop-color="#e6eaf1"/>
+      </linearGradient>
+      <linearGradient id="g-glass" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#20232c"/><stop offset=".45" stop-color="#0a0a10"/>
+        <stop offset=".78" stop-color="#171a22"/><stop offset="1" stop-color="#2a2e38"/>
+      </linearGradient>
+      <linearGradient id="g-sheen" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".22"/>
+        <stop offset=".28" stop-color="#ffffff" stop-opacity=".03"/>
+        <stop offset=".55" stop-color="#ffffff" stop-opacity="0"/>
+        <stop offset=".82" stop-color="#ffffff" stop-opacity=".1"/>
+      </linearGradient>
+    </defs>
+    <rect x="43" y="7" width="34" height="30" rx="5" fill="url(#g-metal)"/>
+    <rect x="52" y="35" width="16" height="13" fill="#31363f"/>
+    <rect x="16" y="46" width="88" height="142" rx="15" fill="url(#g-glass)" stroke="rgba(200,204,212,.38)"/>
+    <rect x="16" y="46" width="88" height="142" rx="15" fill="url(#g-sheen)"/>
+    <rect x="30" y="99" width="60" height="50" rx="2" fill="#08080c" stroke="rgba(200,204,212,.55)"/>
+    <text x="60" y="122" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="17" letter-spacing="2.4" fill="#eef1f6">MN</text>
+    <text x="60" y="138" text-anchor="middle" font-family="Inter,sans-serif" font-size="5.6" letter-spacing="2.2" fill="#9aa0aa">PARFUM</text>
+  </symbol>
+</svg>
+
+<div class="demo-bar"><strong>DEMO</strong> Sample perfume site by <b>Eng Saber</b>. Maison Noir is invented, the fragrances are invented, nothing is sold.</div>
+
+<header class="site-header" id="top">
+  <div class="container nav">
+    <a class="brand" href="index.html"><span class="mark">MN</span><span class="brand-text">Maison<em>Noir</em></span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html">Maison</a>
+      <a href="collection.html">Collection</a>
+      <a href="atelier.html" aria-current="page">Atelier</a>
+    </nav>
+    <span class="set-chip" id="set-chip"><span>Discovery set</span> <b id="set-count">0/3</b></span>
+    <a class="btn btn-silver nav-cta" href="collection.html">Shop the collection</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="drawer" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+  <div class="drawer" id="drawer" hidden>
+    <a href="index.html">Maison</a>
+    <a href="collection.html">Collection</a>
+    <a href="atelier.html">Atelier</a>
+    <a class="btn btn-silver" href="collection.html" style="margin-top:.6rem">Shop the collection</a>
+  </div>
+</header>
+
+<main>
+  <section class="page-head">
+    <div class="container">
+      <span class="eyebrow">The atelier · rue de Turenne</span>
+      <h1>Two people, one bench</h1>
+      <p class="lead">Everything is weighed, macerated and bottled in the same room. There is no lab coat and no marketing plan.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <h2>How a bottle is made</h2>
+        <p>The bench holds a scale, a set of beakers and about three hundred materials in amber glass. A formula starts as a sketch in a notebook: three lines, one per note family, with percentages in pencil.</p>
+        <p>Nothing is released in the same year it is written. The concentrate rests for six months in stainless steel, then the bottles sit another month before they leave.</p>
+        <blockquote class="quote">I would rather make nine things someone finishes than forty someone keeps on a shelf.
+          <cite>The nose, Maison Noir</cite>
+        </blockquote>
+        <ul class="ticks">
+          <li>28% extrait, no colour, no UV filter</li>
+          <li>400 bottles a year, numbered on the base</li>
+          <li>Refills at the studio, half the price of a new bottle</li>
+          <li>Three vials, 2 ml each, 18 € — the only thing we post</li>
+        </ul>
+      </div>
+      <div class="ring-art" aria-hidden="true"><svg class="bottle" viewBox="0 0 120 200"><use href="#bottle"/></svg></div>
+    </div>
+  </section>
+
+  <section class="section tinted">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Stockists</span>
+        <h2>Where the bottles are</h2>
+        <p>Three shops carry the collection. All three are invented for this demo, addresses included.</p>
+      </div>
+      <div class="stockists">
+        <div><h4>Atelier Noir</h4><p>14 rue de Turenne, Paris — Tue to Sat, 11:00–19:00</p></div>
+        <div><h4>Kabinett</h4><p>Torstrasse 88, Berlin — Wed to Sat, 12:00–20:00</p></div>
+        <div><h4>Silver Room</h4><p>Via Solferino 9, Milan — Mon to Sat, 10:30–19:30</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">Contact</span>
+        <h2>Ask about a fragrance</h2>
+        <p class="muted">A note on the collection, a refill, a stockist. This form is part of the demo: it validates, then says thank you, and sends nothing anywhere.</p>
+        <p class="form-note">Typical answer time in the fictional atelier: two working days.</p>
+      </div>
+      <form class="form" id="contact-form" novalidate>
+        <div class="field">
+          <label for="c-name">Name</label>
+          <input id="c-name" name="name" type="text" autocomplete="name" placeholder="Your name" />
+          <span class="err" id="e-name"></span>
+        </div>
+        <div class="field">
+          <label for="c-email">Email</label>
+          <input id="c-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" />
+          <span class="err" id="e-email"></span>
+        </div>
+        <div class="field">
+          <label for="c-msg">Message</label>
+          <textarea id="c-msg" name="message" placeholder="Which fragrance, and what would you like to know?"></textarea>
+          <span class="err" id="e-msg"></span>
+        </div>
+        <button class="btn btn-silver" type="submit" style="justify-self:start">Send the message</button>
+        <p class="form-note">Demo only. Nothing is sent, no address is stored.</p>
+        <div class="success" id="c-success" hidden>
+          <strong>Thank you.</strong> In a real shop this would reach the atelier. Here it goes nowhere — the form is a demo.
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html"><span class="mark">MN</span><span class="brand-text">Maison<em>Noir</em></span></a>
+        <p>A perfume house demo built in black and silver. Nine fragrances, one bench, no shop.</p>
+      </div>
+      <div class="foot-links">
+        <a href="index.html">Maison</a>
+        <a href="collection.html">Collection</a>
+        <a href="atelier.html">Atelier</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <span>© <span id="year">2026</span> Maison Noir — invented for a front-end demo by Eng Saber.</span>
+      <span>Prices are fictional. Nothing on this site can be bought.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/site.js"></script>
+<script src="js/contact.js"></script>
+</body>
+</html>

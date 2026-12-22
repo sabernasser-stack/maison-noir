@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The collection — Maison Noir</title>
+<meta name="description" content="Nine fragrances by Maison Noir: filter by family, search by note, and open a note pyramid with sizes and concentration. Self-built front-end demo by Eng Saber." />
+<meta name="theme-color" content="#06060a" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/styles.css" />
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="bottle" viewBox="0 0 120 200">
+    <defs>
+      <linearGradient id="g-metal" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f7f9fd"/><stop offset=".42" stop-color="#b3b9c3"/>
+        <stop offset=".66" stop-color="#71777f"/><stop offset="1" stop-color="#e6eaf1"/>
+      </linearGradient>
+      <linearGradient id="g-glass" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#20232c"/><stop offset=".45" stop-color="#0a0a10"/>
+        <stop offset=".78" stop-color="#171a22"/><stop offset="1" stop-color="#2a2e38"/>
+      </linearGradient>
+      <linearGradient id="g-sheen" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".22"/>
+        <stop offset=".28" stop-color="#ffffff" stop-opacity=".03"/>
+        <stop offset=".55" stop-color="#ffffff" stop-opacity="0"/>
+        <stop offset=".82" stop-color="#ffffff" stop-opacity=".1"/>
+      </linearGradient>
+    </defs>
+    <rect x="43" y="7" width="34" height="30" rx="5" fill="url(#g-metal)"/>
+    <rect x="52" y="35" width="16" height="13" fill="#31363f"/>
+    <rect x="16" y="46" width="88" height="142" rx="15" fill="url(#g-glass)" stroke="rgba(200,204,212,.38)"/>
+    <rect x="16" y="46" width="88" height="142" rx="15" fill="url(#g-sheen)"/>
+    <rect x="30" y="99" width="60" height="50" rx="2" fill="#08080c" stroke="rgba(200,204,212,.55)"/>
+    <text x="60" y="122" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="17" letter-spacing="2.4" fill="#eef1f6">MN</text>
+    <text x="60" y="138" text-anchor="middle" font-family="Inter,sans-serif" font-size="5.6" letter-spacing="2.2" fill="#9aa0aa">PARFUM</text>
+  </symbol>
+</svg>
+
+<div class="demo-bar"><strong>DEMO</strong> Sample perfume site by <b>Eng Saber</b>. Maison Noir is invented, the fragrances are invented, nothing is sold.</div>
+
+<header class="site-header" id="top">
+  <div class="container nav">
+    <a class="brand" href="index.html"><span class="mark">MN</span><span class="brand-text">Maison<em>Noir</em></span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html">Maison</a>
+      <a href="collection.html" aria-current="page">Collection</a>
+      <a href="atelier.html">Atelier</a>
+    </nav>
+    <span class="set-chip" id="set-chip"><span>Discovery set</span> <b id="set-count">0/3</b></span>
+    <a class="btn btn-silver nav-cta" href="#collection-grid">Browse</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="drawer" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+  <div class="drawer" id="drawer" hidden>
+    <a href="index.html">Maison</a>
+    <a href="collection.html">Collection</a>
+    <a href="atelier.html">Atelier</a>
+  </div>
+</header>
+
+<main>
+  <section class="page-head">
+    <div class="container">
+      <span class="eyebrow">Nine compositions · extrait 28%</span>
+      <h1>The collection</h1>
+      <p class="lead">Filter by family or search a note. Every fragrance opens to its pyramid, its wear time and its sizes.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="tools">
+        <div class="filters" role="group" aria-label="Filter by family">
+          <button class="chip is-on" data-family="all" aria-pressed="true">Everything</button>
+          <button class="chip" data-family="Woody" aria-pressed="false">Woody</button>
+          <button class="chip" data-family="Amber" aria-pressed="false">Amber</button>
+          <button class="chip" data-family="Floral" aria-pressed="false">Floral</button>
+          <button class="chip" data-family="Fresh" aria-pressed="false">Fresh</button>
+        </div>
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+          <span class="sr-only">Search a fragrance or note</span>
+          <input type="search" id="search" placeholder="Search a note, e.g. vetiver" autocomplete="off" />
+        </label>
+      </div>
+      <p class="result-line" id="result-line">9 fragrances</p>
+      <div class="grid-3" id="collection-grid"></div>
+      <div class="empty" id="empty" hidden>
+        <p style="margin:0 0 .4rem">Nothing in the collection matches that.</p>
+        <p style="margin:0;font-size:.86rem">Try a note like <b>vetiver</b>, <b>iris</b>, <b>salt</b> — or clear the filter.</p>
+      </div>
+      <p class="form-note" style="margin-top:1.6rem">Prices are fictional. The discovery set holds three 2 ml vials for 18 € — the only thing this demo pretends to sell.</p>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="m-name">
+    <button class="sheet-close" data-close aria-label="Close">×</button>
+    <div class="sheet-grid">
+      <div class="sheet-art" aria-hidden="true"><svg class="bottle" viewBox="0 0 120 200"><use href="#bottle"/></svg></div>
+      <div class="sheet-body">
+        <span class="family" id="m-family">Amber · 2016</span>
+        <h3 id="m-name">Noir Absolu</h3>
+        <p class="notes-line" id="m-blurb"></p>
+        <dl class="pyramid">
+          <div><dt>Top</dt><dd id="m-top"></dd></div>
+          <div><dt>Heart</dt><dd id="m-heart"></dd></div>
+          <div><dt>Base</dt><dd id="m-base"></dd></div>
+        </dl>
+        <div class="meters">
+          <div class="meter"><span>Longevity</span><span class="bar"><i id="m-long-bar"></i></span><span id="m-long"></span></div>
+          <div class="meter"><span>Sillage</span><span class="bar"><i id="m-sill-bar"></i></span><span id="m-sill"></span></div>
+        </div>
+        <div class="sizes" id="m-sizes" role="group" aria-label="Bottle size"></div>
+        <div class="sheet-buy">
+          <span class="price" id="m-price">185 €</span>
+          <button class="btn btn-silver" id="m-add" type="button">Add 2 ml vial to set</button>
+        </div>
+        <p class="form-note" style="margin-top:.9rem">Demo only: no cart, no payment, nothing ships.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html"><span class="mark">MN</span><span class="brand-text">Maison<em>Noir</em></span></a>
+        <p>A perfume house demo built in black and silver. Nine fragrances, one bench, no shop.</p>
+      </div>
+      <div class="foot-links">
+        <a href="index.html">Maison</a>
+        <a href="collection.html">Collection</a>
+        <a href="atelier.html">Atelier</a>
+        <a href="atelier.html#contact">Contact</a>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <span>© <span id="year">2026</span> Maison Noir — invented for a front-end demo by Eng Saber.</span>
+      <span>Prices are fictional. Nothing on this site can be bought.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<script src="js/collection.js"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Maison Noir — fragrance in black and silver</title>
+<meta name="description" content="Maison Noir: a perfume house site in black and silver. Nine fragrances, a note pyramid detail view and a three-vial discovery set. Self-built front-end demo by Eng Saber." />
+<meta name="theme-color" content="#06060a" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/styles.css" />
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="bottle" viewBox="0 0 120 200">
+    <defs>
+      <linearGradient id="g-metal" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f7f9fd"/><stop offset=".42" stop-color="#b3b9c3"/>
+        <stop offset=".66" stop-color="#71777f"/><stop offset="1" stop-color="#e6eaf1"/>
+      </linearGradient>
+      <linearGradient id="g-glass" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#20232c"/><stop offset=".45" stop-color="#0a0a10"/>
+        <stop offset=".78" stop-color="#171a22"/><stop offset="1" stop-color="#2a2e38"/>
+      </linearGradient>
+      <linearGradient id="g-sheen" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".22"/>
+        <stop offset=".28" stop-color="#ffffff" stop-opacity=".03"/>
+        <stop offset=".55" stop-color="#ffffff" stop-opacity="0"/>
+        <stop offset=".82" stop-color="#ffffff" stop-opacity=".1"/>
+      </linearGradient>
+    </defs>
+    <rect x="43" y="7" width="34" height="30" rx="5" fill="url(#g-metal)"/>
+    <rect x="52" y="35" width="16" height="13" fill="#31363f"/>
+    <rect x="16" y="46" width="88" height="142" rx="15" fill="url(#g-glass)" stroke="rgba(200,204,212,.38)"/>
+    <rect x="16" y="46" width="88" height="142" rx="15" fill="url(#g-sheen)"/>
+    <rect x="30" y="99" width="60" height="50" rx="2" fill="#08080c" stroke="rgba(200,204,212,.55)"/>
+    <text x="60" y="122" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="17" letter-spacing="2.4" fill="#eef1f6">MN</text>
+    <text x="60" y="138" text-anchor="middle" font-family="Inter,sans-serif" font-size="5.6" letter-spacing="2.2" fill="#9aa0aa">PARFUM</text>
+  </symbol>
+</svg>
+
+<div class="demo-bar"><strong>DEMO</strong> Sample perfume site by <b>Eng Saber</b>. Maison Noir is invented, the fragrances are invented, nothing is sold.</div>
+
+<header class="site-header" id="top">
+  <div class="container nav">
+    <a class="brand" href="index.html"><span class="mark">MN</span><span class="brand-text">Maison<em>Noir</em></span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html" aria-current="page">Maison</a>
+      <a href="collection.html">Collection</a>
+      <a href="atelier.html">Atelier</a>
+    </nav>
+    <span class="set-chip" id="set-chip"><span>Discovery set</span> <b id="set-count">0/3</b></span>
+    <a class="btn btn-silver nav-cta" href="collection.html">Shop the collection</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="drawer" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+  <div class="drawer" id="drawer" hidden>
+    <a href="index.html">Maison</a>
+    <a href="collection.html">Collection</a>
+    <a href="atelier.html">Atelier</a>
+    <a class="btn btn-silver" href="collection.html" style="margin-top:.6rem">Shop the collection</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Extrait de parfum · Paris, since 2016</span>
+        <h1>Fragrance kept<br /><span class="thin">in the dark.</span></h1>
+        <p class="lead">Nine compositions, made in small batches in a studio off the rue de Turenne. High concentration, low volume, no colour, no varnish. Silver on black because that is how the bottles leave the bench.</p>
+        <div class="hero-actions">
+          <a class="btn btn-silver" href="collection.html">Explore the nine</a>
+          <a class="btn btn-ghost" href="atelier.html">Inside the atelier</a>
+        </div>
+        <ul class="hero-facts">
+          <li><b>Concentration</b> 28% extrait</li>
+          <li><b>Batch</b> 400 bottles a year</li>
+          <li><b>Studio</b> Rue de Turenne, Paris (demo)</li>
+        </ul>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="halo"></div><div class="halo two"></div>
+        <svg class="bottle-main" viewBox="0 0 120 200"><use href="#bottle"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">The signatures</span>
+        <h2>Three to start with</h2>
+        <p>The house keeps three fragrances in stock all year. Everything else comes and goes with the batch.</p>
+      </div>
+      <div class="grid-3" id="signature-grid"></div>
+      <p style="margin:1.6rem 0 0"><a class="link-silver" href="collection.html">All nine fragrances, with notes and sizes →</a></p>
+    </div>
+  </section>
+
+  <section class="section tinted">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Four families</span>
+        <h2>How the collection is built</h2>
+        <p>Every composition sits in one family. The family tells you what the first ten minutes will feel like, not what the evening will.</p>
+      </div>
+      <div class="families">
+        <div><h4>Woody</h4><p>Cedar, vetiver, smoked sandalwood. Dry, quiet, long.</p></div>
+        <div><h4>Amber</h4><p>Labdanum, benzoin, vanilla absolute. Warm and close to the skin.</p></div>
+        <div><h4>Floral</h4><p>Iris, orange blossom, jasmine. Cool rather than sweet.</p></div>
+        <div><h4>Fresh</h4><p>Bergamot, pink pepper, salt air. Wears off first.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container story-grid">
+      <div class="story-copy">
+        <span class="eyebrow">The house</span>
+        <h2>One bench, one nose, no marketing department</h2>
+        <p>Maison Noir started with a refusal: no colour in the juice, no bottle that hides the liquid, no fragrance released before it has sat for six months.</p>
+        <p>The studio is one room with a bench, a scale and a cabinet of around three hundred materials. Two people work in it. When a batch is gone, it is gone until the next one.</p>
+        <ul class="ticks">
+          <li>Materials bought in small quantities, replaced when the harvest changes</li>
+          <li>Six months of maceration before a bottle is filled</li>
+          <li>Bottles refilled at the studio, at half the price of a new one</li>
+        </ul>
+      </div>
+      <div class="ring-art" aria-hidden="true"><svg class="bottle" viewBox="0 0 120 200"><use href="#bottle"/></svg></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html"><span class="mark">MN</span><span class="brand-text">Maison<em>Noir</em></span></a>
+        <p>A perfume house demo built in black and silver. Nine fragrances, one bench, no shop.</p>
+      </div>
+      <div class="foot-links">
+        <a href="index.html">Maison</a>
+        <a href="collection.html">Collection</a>
+        <a href="atelier.html">Atelier</a>
+        <a href="atelier.html#contact">Contact</a>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <span>© <span id="year">2026</span> Maison Noir — invented for a front-end demo by Eng Saber.</span>
+      <span>Prices are fictional. Nothing on this site can be bought.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

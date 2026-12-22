@@ -1,0 +1,45 @@
+/* Maison Noir — fragrance data. Invented for a front-end demo. */
+window.MN_DATA = [
+  { id: "noir-absolu", name: "Noir Absolu", family: "Amber", signature: true, price: 185,
+    blurb: "Labdanum over smoked cedar, worn close. The house's first composition and still the one people ask for by description.",
+    top: ["Pink pepper", "Bergamot"], heart: ["Labdanum", "Iris", "Cinnamon bark"], base: ["Benzoin", "Vanilla absolute", "Smoked cedar"],
+    longevity: 5, sillage: 4, year: "2016" },
+  { id: "cendre", name: "Cendre", family: "Woody", signature: true, price: 165,
+    blurb: "Birch tar and vetiver, the smell of a fire that went out an hour ago. Dry from the first minute and never sweet.",
+    top: ["Black pepper", "Cade"], heart: ["Vetiver", "Birch tar"], base: ["Cashmeran", "Oakmoss"],
+    longevity: 4, sillage: 3, year: "2017" },
+  { id: "iris-de-nuit", name: "Iris de Nuit", family: "Floral", signature: true, price: 195,
+    blurb: "Orris root left in the dark. Cool, powdery, a little metallic, like the inside of a silver box.",
+    top: ["Green mandarin"], heart: ["Iris pallida", "Violet leaf"], base: ["Orris root", "Ambrette seed"],
+    longevity: 4, sillage: 2, year: "2018" },
+  { id: "sel-brut", name: "Sel Brut", family: "Fresh", price: 150,
+    blurb: "Salt on skin after a swim, with juniper behind it. The lightest thing in the collection and the first to go.",
+    top: ["Bergamot", "Sea salt"], heart: ["Pink pepper", "Juniper"], base: ["Ambergris accord", "Driftwood"],
+    longevity: 2, sillage: 3, year: "2019" },
+  { id: "oud-mineur", name: "Oud Mineur", family: "Woody", price: 220,
+    blurb: "Saffron and rose oxide over a quiet oud, kept low on purpose. Strong material, small dose.",
+    top: ["Saffron", "Nutmeg"], heart: ["Rose oxide", "Patchouli"], base: ["Oud accord", "Sandalwood"],
+    longevity: 5, sillage: 5, year: "2020" },
+  { id: "encens-noir", name: "Encens Noir", family: "Amber", price: 190,
+    blurb: "Frankincense and myrrh burned in a cold room. Resinous, slightly bitter, warmer the longer it sits.",
+    top: ["Elemi", "Black pepper"], heart: ["Frankincense", "Myrrh"], base: ["Tonka bean", "Styrax"],
+    longevity: 5, sillage: 3, year: "2021" },
+  { id: "blanc-fume", name: "Blanc Fumé", family: "Floral", price: 175,
+    blurb: "Tuberose and jasmine sambac, smoked rather than sweetened. White flowers with the lights off.",
+    top: ["Orange blossom"], heart: ["Tuberose", "Jasmine sambac"], base: ["White musk", "Orris"],
+    longevity: 4, sillage: 4, year: "2022" },
+  { id: "verre", name: "Verre", family: "Fresh", price: 160,
+    blurb: "Yuzu and shiso over a wet stone accord. Clear, mineral, almost no warmth at all.",
+    top: ["Yuzu", "Shiso"], heart: ["Neroli", "Wet stone accord"], base: ["White musk", "Ambrette"],
+    longevity: 2, sillage: 2, year: "2023" },
+  { id: "minuit-sec", name: "Minuit Sec", family: "Woody", price: 205,
+    blurb: "Cypress and cedar with a leather edge. The one to wear when the evening is already decided.",
+    top: ["Cardamom", "Grapefruit peel"], heart: ["Cedar", "Cypress"], base: ["Vetiver", "Leather"],
+    longevity: 4, sillage: 4, year: "2024" }
+];
+
+window.MN_SIZES = [
+  { ml: 30, factor: 0.62 },
+  { ml: 50, factor: 1 },
+  { ml: 100, factor: 1.55 }
+];
