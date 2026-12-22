@@ -1,5 +1,8 @@
 # Maison Noir — a perfume house, built as a front-end demo
 
+![Maison Noir — the site scrolling itself, from the hero to the footer](docs/preview.gif)
+
+
 **This is a self-built demo by Eng Saber.** Maison Noir does not exist. The nine fragrances, the
 prices, the stockists and the studio are invented. Nothing is for sale, no order can be placed and
 no money is taken anywhere on this site.
